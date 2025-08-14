@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oppdragsregistrering - Verdalskrana</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 1em; max-width: 600px; margin: auto; }
+        input, textarea, select, button { width: 100%; margin-bottom: 1em; padding: 0.5em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 2em; }
+        th, td { border: 1px solid #ccc; padding: 0.5em; text-align: left; }
+        th { background-color: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h2>Registrer nytt oppdrag</h2>
+    <form method="POST">
+        <input type="text" name="kunde" placeholder="Kundenavn" required>
+        <input type="text" name="adresse" placeholder="Adresse" required>
+        <input type="datetime-local" name="dato" required>
+        <textarea name="beskrivelse" placeholder="Beskrivelse av oppdrag" required></textarea>
+        <input type="text" name="montor" placeholder="Ansvarlig montør" required>
+        <button type="submit">Lagre oppdrag</button>
+    </form>
+
+    <h3>Registrerte oppdrag</h3>
+    {% if oppdrag %}
+    <table>
+        <tr>
+            <th>Kunde</th><th>Adresse</th><th>Dato</th><th>Beskrivelse</th><th>Montør</th>
+        </tr>
+        {% for o in oppdrag %}
+        <tr>
+            <td>{{ o.kunde }}</td>
+            <td>{{ o.adresse }}</td>
+            <td>{{ o.dato }}</td>
+            <td>{{ o.beskrivelse }}</td>
+            <td>{{ o.montor }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/export"><button>Eksporter til Excel</button></a>
+    {% else %}
+    <p>Ingen oppdrag registrert ennå.</p>
+    {% endif %}
+</body>
+</html>
